@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Survival Adventure</title>
+    <script src="https://leaningtech.com"></script>
+    <style>
+      body {
+        margin: 0;
+        background: #111;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      (async function () {
+        await cheerpjInit();
+        cheerpjCreateDisplay(960, 560);
+        await cheerpjRunJar("/app/survival-adventure/game.jar");
+      })();
+    </script>
+  </body>
+</html>
