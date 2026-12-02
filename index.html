@@ -8,20 +8,38 @@
       body {
         margin: 0;
         background: #111;
+        color: #eee;
+        font-family: sans-serif;
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
         height: 100vh;
       }
+      #status {
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #aaa;
+      }
     </style>
   </head>
   <body>
+    <div id="status">Loading Java runtime... (this takes ~10 seconds on first load)</div>
     <script>
       (async function () {
-        await cheerpjInit();
-        cheerpjCreateDisplay(960, 560);
-        await cheerpjRunJar("/app/survival-adventure/game.jar");
+        const status = document.getElementById("status");
+        try {
+          await cheerpjInit();
+          status.textContent = "Starting Survival Adventure...";
+          cheerpjCreateDisplay(960, 560);
+          await cheerpjRunJar("/app/survival-adventure/game.jar");
+          status.style.display = "none";
+        } catch (err) {
+          status.textContent = "Error: " + err;
+          console.error(err);
+        }
       })();
     </script>
   </body>
 </html>
+
