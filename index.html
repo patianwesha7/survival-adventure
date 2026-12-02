@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <title>Survival Adventure</title>
-    <script src="https://leaningtech.com"></script>
+    <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
     <style>
       body {
         margin: 0;
@@ -29,7 +29,7 @@
       (async function () {
         const status = document.getElementById("status");
         try {
-          await cheerpjInit();
+          await cheerpjInit({ version: 17 });
           status.textContent = "Starting Survival Adventure...";
           cheerpjCreateDisplay(960, 560);
           await cheerpjRunJar("/app/survival-adventure/game.jar");
@@ -42,4 +42,3 @@
     </script>
   </body>
 </html>
-
